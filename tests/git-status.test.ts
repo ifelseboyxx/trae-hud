@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 
@@ -66,6 +66,21 @@ void describe('collectGit against live repositories', () => {
     assert.equal(info?.changedFiles, 1);
     assert.equal(info?.diffAdded, 2);
   });
+
+  void it(
+    'runs git from PATH, not a git.exe planted in the repository',
+    { skip: process.platform !== 'win32' },
+    (t) => {
+      const { repo, cacheDir, env, gitIn } = createIsolatedGitFixture(t);
+      writeFileSync(path.join(repo, 'a.txt'), 'one\n');
+      gitIn(['add', 'a.txt']);
+      // Positive control: the real git answers before anything is planted.
+      assert.equal(withEnvOverrides(env, () => collectGit(repo, cacheDir, 1_000))?.branch, 'main');
+      // Windows looks a bare command up in the working directory first; this impostor rejects git's options.
+      copyFileSync(process.execPath, path.join(repo, 'git.exe'));
+      assert.equal(withEnvOverrides(env, () => collectGit(repo, cacheDir, 10_000))?.branch, 'main');
+    },
+  );
 
   void it('neutralizes repo-configured core.fsmonitor and filter.*.clean commands', (t) => {
     const { repo, cacheDir, env, gitIn } = createIsolatedGitFixture(t);
