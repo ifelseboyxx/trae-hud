@@ -1,6 +1,6 @@
 {
   "name": "trae-hud",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-credential live terminal HUD statusline, skill, and read-only MCP status tool for TRAE CLI.",
   "keywords": [
     "cli",

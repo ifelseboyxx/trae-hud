@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [v0.1.1] - 2026-12-19
+
+### Fixed
+
+- On Windows, the status line no longer runs a `git.exe` placed in the workspace, and `wire`, `status` and the credits refresh no longer run a `traecli.exe` placed in the current folder. `git` and `traecli` are now started by absolute path, found in the absolute `PATH` directories only ([2087ffa](https://github.com/ifelseboyxx/trae-hud/commit/2087ffa13abbd18235b4fcd7e39b901778238a27)). Run `/terminal-hud:hud setup` again after upgrading.
+
 ## [v0.1.0] - 2026-12-19
 
 ### Highlights
@@ -16,5 +22,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Shows the account's plan (remaining share and time to its end), credit balance and an estimate of this session's credits (`Credits ~N`). A background refresh asks TRAE CLI's own app server; the HUD never reads a credential and opens no network connection.
 - `wire` writes only `[tui.statusline]` through TRAE CLI's config API, backs up a foreign table and restores it on `unwire`; `status` names a project layer that overrides it.
 
-[Unreleased]: https://github.com/ifelseboyxx/trae-hud/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/ifelseboyxx/trae-hud/compare/v0.1.1...HEAD
+[v0.1.1]: https://github.com/ifelseboyxx/trae-hud/compare/v0.1.0...v0.1.1
 [v0.1.0]: https://github.com/ifelseboyxx/trae-hud/releases/tag/v0.1.0
