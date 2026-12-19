@@ -6,7 +6,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, it } from 'node:test';
 
 import { visibleLen } from '../src/render/ansi.ts';
-import { createTempDirTracker, REPO_ROOT } from './helpers.ts';
+import { createTempDirTracker, REPO_ROOT, writeJson } from './helpers.ts';
 
 const CLI_ENTRY = path.join(REPO_ROOT, 'src', 'cli-entry.ts');
 const HUD_ENTRY = path.join(REPO_ROOT, 'src', 'hud-entry.ts');
@@ -81,6 +81,8 @@ void describe('entry points', () => {
 
   beforeEach(() => {
     home = fs.realpathSync(tracker.makeTempDir('trae-hud-entry-'));
+    // A detached credits refresh would outlive the render and keep the temp dir busy on Windows.
+    writeJson(path.join(home, 'config', 'trae-hud', 'config.json'), { creditsPolling: false });
   });
 
   afterEach(() => {

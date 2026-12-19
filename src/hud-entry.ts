@@ -41,7 +41,8 @@ function readStdin(): Promise<string> {
 
 /**
  * Starts the credits refresh in a detached process so this render never waits on TRAE CLI's app server; the next
- * tick reads the result from Hud Home.
+ * tick reads the result from Hud Home. It runs in the cache directory, which the claimed lock proves exists: on
+ * Windows a process's working directory cannot be removed, and a bare command name is looked up there first.
  */
 function startCreditsRefresh(env: NodeJS.ProcessEnv, nowMs: number): void {
   const cacheDir = usableCacheDir(env);
@@ -51,6 +52,7 @@ function startCreditsRefresh(env: NodeJS.ProcessEnv, nowMs: number): void {
       process.execPath,
       [siblingEntryPath(import.meta.url, 'cli.mjs', 'cli-entry.ts'), 'refresh-credits'],
       {
+        cwd: cacheDir,
         detached: true,
         stdio: 'ignore',
         env,
