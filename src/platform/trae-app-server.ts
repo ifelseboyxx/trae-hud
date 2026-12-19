@@ -1,8 +1,10 @@
 import { spawn } from 'node:child_process';
+import path from 'node:path';
 import { createInterface } from 'node:readline';
 
 import { asRecord, errorMessage, TRAE_HUD_VERSION } from '../domain/guards.ts';
 import { sanitizeTerminalLabel } from '../domain/text.ts';
+import { findExecutable } from './executable.ts';
 
 /**
  * The only app-server methods the HUD may call: reading and writing the user config (`wire` / `unwire`) and
@@ -39,7 +41,9 @@ export async function withAppServer<T>(
   options: AppServerOptions,
   work: (call: AppServerCall) => Promise<T>,
 ): Promise<T> {
-  const [executable, ...args] = options.command;
+  const [command, ...args] = options.command;
+  const executable = path.isAbsolute(command) ? command : findExecutable(command, options.env);
+  if (executable === null) throw new Error(`Cannot start ${LABEL}: ${command} was not found on PATH`);
   const child = spawn(executable, [...args, 'app-server'], {
     env: options.env,
     stdio: ['pipe', 'pipe', 'ignore'],

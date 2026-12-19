@@ -6,6 +6,7 @@ import { sanitizeTerminalLabel } from '../domain/text.ts';
 import type { GitStatusInfo } from '../domain/types.ts';
 import { readJsonQuiet, writeFileAtomic } from '../platform/atomic-fs.ts';
 import { cacheKey } from '../platform/cache-key.ts';
+import { findExecutable } from '../platform/executable.ts';
 import { countUntrackedLines, extractUntrackedPaths } from './git-untracked.ts';
 
 const CACHE_TTL_MS = 3_000;
@@ -67,9 +68,19 @@ function buildCleanGitEnv(): NodeJS.ProcessEnv {
   return env;
 }
 
+let gitPath: string | null | undefined;
+
+/** Resolved once per process, since one render runs git several times. */
+function gitExecutable(): string | null {
+  if (gitPath === undefined) gitPath = findExecutable('git', process.env);
+  return gitPath;
+}
+
 function git(cwd: string, args: readonly string[], env: NodeJS.ProcessEnv, input?: string): string | null {
+  const executable = gitExecutable();
+  if (executable === null) return null;
   try {
-    return execFileSync('git', [...SAFE_GIT_OPTIONS, ...args], {
+    return execFileSync(executable, [...SAFE_GIT_OPTIONS, ...args], {
       cwd,
       encoding: 'utf8',
       timeout: GIT_TIMEOUT_MS,
@@ -86,10 +97,12 @@ function git(cwd: string, args: readonly string[], env: NodeJS.ProcessEnv, input
 
 /** Neutralizes repo-defined filter/diff driver commands via GIT_CONFIG_COUNT before querying the worktree. */
 function buildNeutralizedGitEnv(cwd: string, baseEnv: NodeJS.ProcessEnv): NodeJS.ProcessEnv | null {
+  const executable = gitExecutable();
+  if (executable === null) return null;
   let out = '';
   try {
     out = execFileSync(
-      'git',
+      executable,
       [...SAFE_GIT_OPTIONS, 'config', '--includes', '--null', '--name-only', '--get-regexp', FILTER_KEY_PATTERN],
       {
         cwd,
