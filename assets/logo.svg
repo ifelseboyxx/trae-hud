@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="trae-hud logo">
+  <title>trae-hud logo</title>
+  <defs>
+    <linearGradient id="bg" x1="24" y1="8" x2="232" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#97A346"/>
+      <stop offset="1" stop-color="#C3CB7A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="128" cy="112" r="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EEF3B8" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#B4BD68" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="clay" x1="0" y1="64" x2="0" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.62" stop-color="#F4F5EE"/>
+      <stop offset="1" stop-color="#DDE0CF"/>
+    </linearGradient>
+    <linearGradient id="clayEdge" x1="0" y1="72" x2="0" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9CDB2"/>
+      <stop offset="1" stop-color="#A3A887"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="88" x2="0" y2="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2E3229"/>
+      <stop offset="1" stop-color="#181A15"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="128" cy="232" r="78" gradientTransform="matrix(1 0 0 0.12 0 204.2)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4C5420" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#4C5420" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#glow)"/>
+  <ellipse cx="128" cy="232" rx="78" ry="9" fill="url(#shadow)"/>
+  <path d="M52 64 H204 V192 H76 V168 H52 Z" fill="url(#clayEdge)" stroke="url(#clayEdge)" stroke-width="10" stroke-linejoin="round" transform="translate(0 8)"/>
+  <path d="M52 64 H204 V192 H76 V168 H52 Z" fill="url(#clay)" stroke="url(#clay)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M76 88 H180 V168 H76 Z" fill="url(#screen)" stroke="#232620" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M108 97 L122 111 L108 125 L94 111 Z" fill="#E4F08A" opacity="0.22"/>
+  <path d="M108 102 L117 111 L108 120 L99 111 Z" fill="#F3F9C8"/>
+  <path d="M148 97 L162 111 L148 125 L134 111 Z" fill="#E4F08A" opacity="0.22"/>
+  <path d="M148 102 L157 111 L148 120 L139 111 Z" fill="#F3F9C8"/>
+  <path d="M103.1 137.8 A30 30 0 0 0 108.7 144.0" fill="none" stroke="#5DAA3C" stroke-width="8" stroke-linecap="round"/>
+  <path d="M113.9 147.5 A30 30 0 0 0 123.3 150.6" fill="none" stroke="#8CC34B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M132.7 150.6 A30 30 0 0 0 142.1 147.5" fill="none" stroke="#C2D65B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M147.3 144.0 A30 30 0 0 0 152.9 137.8" fill="none" stroke="#F5C451" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,28 @@
+name: Install TRAE CLI, validate, and smoke-test the plugin
+description: Install the official TRAE CLI at a pinned release with retry, validate the plugin manifest, then install the plugin from its marketplace into an isolated TRAE_HOME and exercise it.
+runs:
+  using: composite
+  steps:
+    - name: Install TRAE CLI (with retry)
+      shell: bash
+      run: |
+        set -euo pipefail
+        curl -fsSL --retry 3 https://trae.cn/trae-cli/install_v2.sh -o "$RUNNER_TEMP/install_v2.sh"
+        for attempt in 1 2 3; do
+          if sh "$RUNNER_TEMP/install_v2.sh" --release 0.224.0 --no-auto-update; then
+            break
+          fi
+          if [ "$attempt" -eq 3 ]; then
+            echo "Failed to install TRAE CLI after 3 attempts" >&2
+            exit 1
+          fi
+          sleep $((attempt * 5))
+        done
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        "$HOME/.local/bin/traecli" --version
+    - name: Validate plugin manifest, skill, and MCP config
+      shell: bash
+      run: pnpm validate:plugin
+    - name: Smoke-test isolated marketplace install, wire, status line, and MCP tool
+      shell: bash
+      run: pnpm smoke:plugin

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "trae-hud": {
+      "command": "node",
+      "args": ["./dist/mcp.mjs"],
+      "cwd": ".",
+      "env_vars": ["TRAE_HOME", "TRAECLI_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "NO_COLOR", "COLORTERM", "TERM"]
+    }
+  }
+}
