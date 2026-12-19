@@ -252,6 +252,8 @@ void describe('wire / unwire', () => {
     const missing: WireTarget = { ...target, traecli: [path.join(dir, 'no-such-traecli')] };
     await assert.rejects(wireStatusLine(missing), /Cannot start traecli app-server/);
     assert.equal(fs.existsSync(missing.backupPath), false);
+    const unknown: WireTarget = { ...target, traecli: ['trae-hud-no-such-command'] };
+    await assert.rejects(wireStatusLine(unknown), /trae-hud-no-such-command was not found on PATH/);
   });
 });
 
