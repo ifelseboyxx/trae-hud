@@ -63,6 +63,13 @@ export function hudCacheDir(env: Env = process.env): string {
   return path.join(hudCacheRoot(env), HUD_DIR_NAME);
 }
 
+/** Where dispatchers of other agents publish Agent Progress files; the HUD only reads it. */
+export function agentProgressDir(env: Env = process.env): string {
+  const explicit = env.AGENT_PROGRESS_DIR?.trim();
+  if (explicit) return path.resolve(expandHome(explicit));
+  return path.join(expandHome(env.XDG_STATE_HOME?.trim() || '~/.local/state'), 'agent-progress');
+}
+
 /** True when `target` resolves inside `root` (both already absolute). */
 export function isInside(root: string, target: string): boolean {
   const rel = path.relative(root, target);

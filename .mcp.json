@@ -4,7 +4,17 @@
       "command": "node",
       "args": ["./dist/mcp.mjs"],
       "cwd": ".",
-      "env_vars": ["TRAE_HOME", "TRAECLI_HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "NO_COLOR", "COLORTERM", "TERM"]
+      "env_vars": [
+        "TRAE_HOME",
+        "TRAECLI_HOME",
+        "XDG_CONFIG_HOME",
+        "XDG_CACHE_HOME",
+        "XDG_STATE_HOME",
+        "AGENT_PROGRESS_DIR",
+        "NO_COLOR",
+        "COLORTERM",
+        "TERM"
+      ]
     }
   }
 }

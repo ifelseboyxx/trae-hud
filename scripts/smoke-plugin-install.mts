@@ -58,6 +58,7 @@ export function smokePluginInstall(): void {
     TRAE_HOME: host,
     TRAECLI_HOME: path.join(host, 'cli'),
     XDG_CACHE_HOME: path.join(home, 'cache'),
+    AGENT_PROGRESS_DIR: path.join(home, 'agent-progress'),
     XDG_CONFIG_HOME: path.join(home, 'config'),
     NO_COLOR: '1',
   };

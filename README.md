@@ -15,7 +15,7 @@ Model and effort, Git, plan, credits, throughput, TTFT, context and compactions,
 
 [Install](#install) · [What you see](#what-you-see) · [Configure](#preview-and-configure) · [Credits](#plan-and-credits) · [MCP tool](#mcp-tool-hud_status) · [Uninstall](#uninstall) · [简体中文](README.zh-CN.md)
 
-<img src="assets/preview.svg" width="100%" alt="A TRAE CLI session with the trae-hud full preset in the footer: model and effort, folder and Git status, duration, agent and compaction badges, session credits, context bar, plan and balance, and the tools, MCP, agents, todos and skills summary">
+<img src="assets/preview.svg" width="100%" alt="A TRAE CLI session with the trae-hud full preset in the footer: model and effort, folder and Git status, duration, agent and compaction badges, session credits, context bar, plan and balance, and live progress of dispatched Codex and Gemini agents">
 
 </div>
 
@@ -39,6 +39,7 @@ Context ███░░░░░░░ 34% (340k/1M) │ Plan: 76% left (22d7h) 
 - **Identity (`identity`)**: model with effort glyph (`◔ minimal|low` / `◑ medium` / `◕ high` / `✦ xhigh|max|ultra`), folder and non-locking Git status (branch, conflict count `=N` when present, upstream `↑N↓N`, deduplicated changed file count `Nf`, and `+N -M` line counts; degrades to `git:(branch) Nf` below 100 columns), session duration, badges (`⏵⏵ YOLO` when approvals are bypassed, agents, compactions `[cmp:N]`), this session's estimated credits, and a perf capsule (decode `token/s` and `TTFT`). Lower-priority segments drop first when the row would overflow.
 - **Usage (`usage`)**: color-coded context bar with the same percentage as TRAE CLI's own `Context N% used`, `used/window` tokens, and `compact (used/limit)` once usage nears the auto-compact limit; then the plan's remaining share with the time until it ends, and the credit balance. Capacity, balance and countdown drop in that order on narrow panes.
 - **Activity (`activity` summary, or one of `tools`, `skills`, `mcps`, `agents`, `todos` in its place)**: running (`◐`), completed (`✓`) and failed (`✗`) items, packed to the terminal width with `+N more`. The summary names the tools, MCP servers, agents and skills when the row has room; on a narrow row the tool list falls back to a count first and the skill names last. Background agents are marked `&`.
+- **Dispatched agents**: when this session starts a dispatcher that runs other coding agents and publishes [Agent Progress](docs/host-contracts.md#agent-progress-files-v1) files, they appear live under every preset, for example `◐ Gemini Rewrite intro 03:42 · run pnpm test · 17 steps · 4s ago`. They take the last rows: with four rows, identity and usage stay, and up to two agents replace the activity rows, ending in `+N more` when there are others. `◌ … quiet` means no activity for 90 seconds and `! … no activity` for 5 minutes. Agents dispatched by other clients or other TRAE CLI sessions are not shown. Nothing to configure; the rows leave 30 seconds after the dispatch ends.
 
 Model, folder and branch use the active TRAE CLI theme's own `status-model`, `status-path` and `status-branch` colors, secondary text uses `status-metadata`, and the brand uses the terminal's green, as TRAE CLI's banner does. Warnings are yellow, failures red.
 

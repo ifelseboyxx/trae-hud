@@ -74,6 +74,10 @@ _Avoid_: Theme, profile, layout mode
 A row dedicated to live or recently completed session activity for tools, skills, MCP servers, subagents or todos, read from the **Rollout**.
 _Avoid_: Detail row, footer line, sub-bar
 
+**Dispatched Agent**:
+A coding agent that the session or one of its subagents started through an external dispatcher and reported through an Agent Progress file. Its row takes the place of trailing **Line Modules** under every **Preset**. TRAE CLI's own subagents belong to the `agents` **Activity Line**.
+_Avoid_: Subagent, worker, external task
+
 **Overflow Indicator**:
 The trailing `+N more` marker on a row showing how many items exceed its width.
 _Avoid_: Truncation tag, ellipsis badge, more button

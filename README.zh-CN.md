@@ -15,7 +15,7 @@
 
 [安装](#安装) · [显示内容](#显示内容) · [配置](#预览与配置) · [积分](#套餐与积分) · [MCP 工具](#mcp-工具hud_status) · [卸载](#卸载) · [English](README.md)
 
-<img src="assets/preview.svg" width="100%" alt="TRAE CLI 会话底栏中的 trae-hud full 预设：模型与思考强度、目录与 Git 状态、时长、子代理与压缩徽标、会话积分、上下文条、套餐与余额，以及工具、MCP、子代理、待办和技能汇总">
+<img src="assets/preview.svg" width="100%" alt="TRAE CLI 会话底栏中的 trae-hud full 预设：模型与思考强度、目录与 Git 状态、时长、子代理与压缩徽标、会话积分、上下文条、套餐与余额，以及外派的 Codex、Gemini 的实时进度">
 
 </div>
 
@@ -39,6 +39,7 @@ Context ███░░░░░░░ 34% (340k/1M) │ Plan: 76% left (22d7h) 
 - **身份行（`identity`）**：模型与思考强度图标（`◔ minimal|low` / `◑ medium` / `◕ high` / `✦ xhigh|max|ultra`）、目录与不加锁的 Git 状态（分支、合并冲突 `=N`、远端 `↑N↓N`、去重改动文件数 `Nf` 及 `+N -M` 增删行数，低于 100 列时降级为 `git:(branch) Nf`）、会话时长、徽标（跳过审批时显示 `⏵⏵ YOLO`，以及子代理、压缩次数 `[cmp:N]`）、本次会话的估算积分，以及性能胶囊（解码 `token/s` 与 `TTFT`）。行宽不够时先丢弃低优先级片段。
 - **用量行（`usage`）**：按占用着色的上下文条，百分比与 TRAE CLI 自己的 `Context N% used` 一致，附 `已用/窗口` token 数，接近自动压缩阈值时改为 `compact (已用/阈值)`；随后是套餐剩余比例与到期倒计时，以及积分余额。窄终端下依次隐藏容量、余额与倒计时。
 - **活动行（单行汇总 `activity`，或用 `tools`、`skills`、`mcps`、`agents`、`todos` 之一替换它）**：运行中（`◐`）、已完成（`✓`）与失败（`✗`）的条目，按终端宽度排布，溢出显示 `+N more`。宽度足够时汇总行列出工具、MCP 服务、子代理与技能的名称；行宽不够时先把工具清单收回为计数，技能名称最后收回。后台子代理以 `&` 标记。
+- **外派 Agent**：当前会话通过工具派出其他编程 Agent，该工具只要写出 [Agent Progress](docs/host-contracts.md#agent-progress-files-v1) 进度文件，任何预设下都会实时显示，例如 `◐ Gemini Rewrite intro 03:42 · run pnpm test · 17 steps · 4s ago`。它们占用最后几行：底栏有四行时，身份行和用量行保留，最多两个 Agent 替换活动行，还有更多时在末尾显示 `+N more`。`◌ … quiet` 表示 90 秒没有动静，`! … no activity` 表示 5 分钟没有动静。其他客户端或其他 TRAE CLI 会话派出的不显示。无需配置，整次派发结束 30 秒后自动消失。
 
 模型、目录与分支使用当前 TRAE CLI 主题自己的 `status-model`、`status-path`、`status-branch` 颜色，次要文字用 `status-metadata`，品牌色与 TRAE CLI 启动横幅一样取终端的绿色。警告为黄色，失败为红色。
 

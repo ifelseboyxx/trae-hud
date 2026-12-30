@@ -48,6 +48,7 @@ export function previewFixture(nowMs: number): {
       agents: [
         {
           id: 'a1',
+          threadId: null,
           type: 'Explore',
           description: 'Map rollout host contract',
           model: '',
@@ -58,6 +59,7 @@ export function previewFixture(nowMs: number): {
         },
         {
           id: 'a2',
+          threadId: null,
           type: 'general-purpose',
           description: 'Audit settings writer',
           model: '',

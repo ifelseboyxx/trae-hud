@@ -5,6 +5,8 @@ const SEC_PER_MIN = 60;
 const SEC_PER_HOUR = 3_600;
 const SEC_PER_DAY = 86_400;
 
+const pad2 = (value: number): string => String(value).padStart(2, '0');
+
 /** Session elapsed time: `45s`, `12m`, `1h 5m`. */
 export function fmtDuration(totalSec: number): string {
   const sec = Math.max(0, Math.floor(totalSec));
@@ -13,6 +15,22 @@ export function fmtDuration(totalSec: number): string {
   const hours = Math.floor(sec / SEC_PER_HOUR);
   const mins = Math.floor((sec % SEC_PER_HOUR) / SEC_PER_MIN);
   return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
+}
+
+/** Running clock: `03:42`, `1:03:42`. */
+export function fmtClock(totalSec: number): string {
+  const sec = Math.max(0, Math.floor(totalSec));
+  const hours = Math.floor(sec / SEC_PER_HOUR);
+  const rest = `${pad2(Math.floor((sec % SEC_PER_HOUR) / SEC_PER_MIN))}:${pad2(sec % SEC_PER_MIN)}`;
+  return hours > 0 ? `${hours}:${rest}` : rest;
+}
+
+/** Time since the last sign of life: `4s`, `5m02s`, `1h07m`. */
+export function fmtSilence(totalSec: number): string {
+  const sec = Math.max(0, Math.floor(totalSec));
+  if (sec < SEC_PER_MIN) return `${sec}s`;
+  if (sec < SEC_PER_HOUR) return `${Math.floor(sec / SEC_PER_MIN)}m${pad2(sec % SEC_PER_MIN)}s`;
+  return `${Math.floor(sec / SEC_PER_HOUR)}h${pad2(Math.floor((sec % SEC_PER_HOUR) / SEC_PER_MIN))}m`;
 }
 
 /** Compact countdown: `45m`, `3h14m`, `4d6h`. */

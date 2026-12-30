@@ -321,7 +321,7 @@ export function toActivity(state: ParserState): RolloutActivity {
     completed: toCountEntries(state.tools),
     skills: toCountEntries(state.skills),
     mcps,
-    agents: state.agents.map(({ threadId: _threadId, ...agent }) => agent),
+    agents: state.agents,
     todos: state.todos,
     startedAtMs: state.startedAtMs,
     contextTokens: state.perf.contextTokens,

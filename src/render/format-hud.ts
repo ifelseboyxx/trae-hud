@@ -10,12 +10,15 @@ import {
   buildTodosLine,
   buildToolsLine,
 } from './activity.ts';
+import { buildAgentProgressLines } from './agent-progress.ts';
 import { applyColorDepth } from './ansi.ts';
 import { lineBudget } from './context.ts';
 import { buildIdentityLine } from './identity.ts';
 import { buildUsageLine } from './usage.ts';
 
 const MAX_ERROR_LINE_LEN = 120;
+/** Leading rows that dispatched agents never push out while the footer has room for both. */
+const KEPT_LINES = 2;
 
 type LineRenderer = (input: HudRenderInput, budget: number) => string;
 
@@ -40,7 +43,10 @@ function rowLimit(input: HudRenderInput): number {
   return isFiniteNum(rows) && Number.isInteger(rows) && rows > 0 ? Math.min(rows, MAX_LINES) : MAX_LINES;
 }
 
-/** Renders the configured line modules in order; empty lines collapse. Pure. */
+/**
+ * Renders the configured line modules in order; empty lines collapse. Dispatched agents take the last rows, in place
+ * of the trailing line modules when the footer is full. Pure.
+ */
 export function formatHud(input: HudRenderInput, options: FormatOptions = { colorDepth: 'truecolor' }): string[] {
   const budget = lineBudget(input.termWidth);
   const limit = rowLimit(input);
@@ -48,9 +54,12 @@ export function formatHud(input: HudRenderInput, options: FormatOptions = { colo
   for (const id of input.config.lines) {
     if (lines.length >= limit) break;
     const line = LINE_RENDERERS[id](input, budget);
-    if (line.length > 0) lines.push(applyColorDepth(line, options.colorDepth));
+    if (line.length > 0) lines.push(line);
   }
-  return lines;
+  const agentRoom = Math.max(1, limit - Math.min(lines.length, KEPT_LINES));
+  const agentLines = buildAgentProgressLines(input, budget, agentRoom);
+  const shown = [...lines.slice(0, limit - agentLines.length), ...agentLines];
+  return shown.map((line) => applyColorDepth(line, options.colorDepth));
 }
 
 /** One-row hint for a failed render. Error messages can quote paths and Rollout text, so it is sanitized too. */
