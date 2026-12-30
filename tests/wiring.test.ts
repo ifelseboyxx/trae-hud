@@ -56,6 +56,7 @@ void describe('installed CLI wiring', { skip: process.platform === 'win32' }, ()
       HOME: home,
       USERPROFILE: home,
       XDG_CACHE_HOME: path.join(home, 'cache'),
+      AGENT_PROGRESS_DIR: path.join(home, 'agent-progress'),
       XDG_CONFIG_HOME: path.join(home, 'config'),
     };
     entry = path.join(REPO_ROOT, 'dist/cli.mjs');

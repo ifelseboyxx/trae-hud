@@ -24,6 +24,7 @@ void describe('MCP status server', () => {
     const env = {
       TRAE_HOME: path.join(root, 'host'),
       XDG_CACHE_HOME: path.join(root, 'cache'),
+      AGENT_PROGRESS_DIR: path.join(root, 'agent-progress'),
       XDG_CONFIG_HOME: path.join(root, 'config'),
     };
     ctx = { env, projectDir: path.join(root, 'project'), nowMs: () => NOW_MS };

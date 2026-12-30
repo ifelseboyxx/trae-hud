@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { defaultConfig } from '../src/domain/config.ts';
+import type { ProgressJob, ProgressRun } from '../src/domain/types.ts';
 import { isMainEntry } from '../src/platform/main-entry.ts';
 import { formatHud } from '../src/render/format-hud.ts';
 import { previewFixture } from '../src/render/preview-fixture.ts';
@@ -156,9 +157,49 @@ function session(hudLines: readonly string[], firstRow: number): string[] {
   ];
 }
 
+/** Fictional dispatched agents, so the asset needs no screenshot of a real session. */
+function dispatchedRun(): ProgressRun {
+  const job = (
+    name: string,
+    title: string,
+    action: ProgressJob['action'],
+    steps: number,
+    ageSec: number,
+  ): ProgressJob => ({
+    name,
+    title,
+    state: 'running',
+    startedAtMs: PREVIEW_NOW_MS - ageSec * 1000,
+    lastAtMs: PREVIEW_NOW_MS - 1000,
+    endedAtMs: null,
+    action,
+    steps,
+    reason: '',
+  });
+  return {
+    pid: 1,
+    caller: 'traecli',
+    sessionId: undefined,
+    cwd: '/Users/me/work/trae-hud',
+    closedAtMs: null,
+    isDispatcherAlive: true,
+    jobs: [
+      job('Codex', 'Review the parser', { kind: 'run', target: 'pnpm test' }, 12, 139),
+      job('Gemini', 'Check the docs', { kind: 'read', target: 'docs/architecture.md' }, 7, 82),
+      job('Kimi', 'Translate release notes', { kind: 'edit', target: 'README.zh-CN.md' }, 5, 47),
+    ],
+  };
+}
+
 export function buildPreviewSvg(): string {
   const fixture = previewFixture(PREVIEW_NOW_MS);
-  const input = { ...fixture, config: defaultConfig('full'), termWidth: COLS, nowMs: PREVIEW_NOW_MS };
+  const input = {
+    ...fixture,
+    agentProgress: [dispatchedRun()],
+    config: defaultConfig('full'),
+    termWidth: COLS,
+    nowMs: PREVIEW_NOW_MS,
+  };
   const hudLines = formatHud(input, { colorDepth: 'truecolor' });
   const sessionRow = INTRO_ROWS;
   const rows = sessionRow + 3 + hudLines.length + 1;

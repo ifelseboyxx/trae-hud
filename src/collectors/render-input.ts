@@ -1,7 +1,8 @@
 import type { HudConfig } from '../domain/config.ts';
 import { nonEmptyStr } from '../domain/guards.ts';
-import type { CreditsInfo, HudRenderInput, StatuslinePayload } from '../domain/types.ts';
+import type { CreditsInfo, HudRenderInput, RolloutActivity, StatuslinePayload } from '../domain/types.ts';
 import { traeCliHome, traeSessionsDir, usableCacheDir } from '../platform/paths.ts';
+import { collectAgentProgress } from './agent-progress.ts';
 import { readHudConfig } from './config-store.ts';
 import { readCredits } from './credits.ts';
 import { collectGit } from './git.ts';
@@ -38,6 +39,11 @@ function collectCredits(
   return { info: read.info, due: config.creditsPolling && read.refreshDue };
 }
 
+function sessionThreads(sessionId: string | null, activity: RolloutActivity | null): ReadonlySet<string> {
+  if (sessionId === null) return new Set();
+  return new Set([sessionId, ...(activity?.agents ?? []).flatMap(({ threadId }) => threadId ?? [])]);
+}
+
 /** Runs the read-only collectors for one statusline tick. */
 export function collectRenderInput(data: StatuslinePayload, options: CollectOptions): CollectResult {
   const { env, nowMs } = options;
@@ -49,10 +55,11 @@ export function collectRenderInput(data: StatuslinePayload, options: CollectOpti
   const activity =
     rolloutPath === null ? null : collectRollout({ rolloutPath, trustedRoot: traeCliHome(env), cacheDir, nowMs });
   const cwd = nonEmptyStr(data.workspace?.current_dir) ?? nonEmptyStr(data.cwd);
+  const agentProgress = collectAgentProgress(cwd === undefined ? [] : [cwd], sessionThreads(sessionId, activity), env);
   const git = config.segments.git && cwd !== undefined ? collectGit(cwd, cacheDir, nowMs) : null;
   const credits = collectCredits(config, cacheDir, options, sessionId);
   return {
-    input: { data, config, activity, git, credits: credits.info, termWidth: options.termWidth, nowMs },
+    input: { data, config, activity, git, credits: credits.info, agentProgress, termWidth: options.termWidth, nowMs },
     creditsRefreshDue: credits.due,
   };
 }

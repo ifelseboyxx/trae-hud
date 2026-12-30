@@ -63,6 +63,8 @@ export interface McpServerEntry {
 
 export interface AgentEntry {
   readonly id: string;
+  /** The subagent's own thread, once the Rollout names it. */
+  readonly threadId: string | null;
   readonly type: string;
   readonly description: string;
   readonly model: string;
@@ -132,6 +134,46 @@ export interface GitStatusInfo {
   readonly diffDeleted: number;
 }
 
+export interface ProgressAction {
+  readonly kind: 'read' | 'search' | 'edit' | 'run' | 'tool' | 'think' | 'reply';
+  readonly target: string;
+}
+
+export interface ProgressJobBase {
+  readonly name: string;
+  readonly title: string;
+  readonly startedAtMs: number;
+  /** Last sign of life from the agent. */
+  readonly lastAtMs: number;
+  readonly action: ProgressAction | null;
+  readonly steps: number;
+  readonly reason: string;
+}
+
+export type ProgressJob = ProgressJobBase &
+  (
+    | { readonly state: 'queued' | 'running'; readonly endedAtMs: null }
+    | {
+        readonly state: 'success' | 'failed' | 'timeout' | 'timeout_partial' | 'cancelled';
+        readonly endedAtMs: number;
+      }
+  );
+
+/** One Agent Progress v1 file: the jobs of a single dispatch. */
+export interface ProgressFile {
+  readonly pid: number;
+  /** Dispatching client, or an empty string when the writer could not tell. */
+  readonly caller: string;
+  readonly sessionId: string | undefined;
+  readonly cwd: string;
+  readonly closedAtMs: number | null;
+  readonly jobs: readonly ProgressJob[];
+}
+
+export interface ProgressRun extends ProgressFile {
+  readonly isDispatcherAlive: boolean;
+}
+
 /** Everything one render pass reads; built by the collectors, consumed by the pure render layer. */
 export interface HudRenderInput {
   readonly data: StatuslinePayload;
@@ -139,6 +181,7 @@ export interface HudRenderInput {
   readonly activity: RolloutActivity | null;
   readonly git: GitStatusInfo | null;
   readonly credits: CreditsInfo | null;
+  readonly agentProgress?: readonly ProgressRun[];
   readonly termWidth: number;
   readonly nowMs: number;
 }

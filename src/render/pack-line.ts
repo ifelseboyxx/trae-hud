@@ -10,7 +10,7 @@ export function plainItem(full: string): Packable {
   return { full, fit: (maxCols) => truncateToWidth(full, maxCols) };
 }
 
-function formatOverflow(hidden: number): string {
+export function formatOverflow(hidden: number): string {
   return `${MUTED}+${hidden} more${RESET}`;
 }
 
@@ -60,15 +60,46 @@ export interface Part {
   readonly text: string;
   /** Lower values are dropped first when the line overflows. */
   readonly priority: number;
+  readonly suffix?: { readonly text: string; readonly priority: number };
 }
 
-/** Joins parts, dropping the lowest-priority ones until the line fits, then hard-truncates as a last resort. */
+function activeSuffix(part: Part): { readonly text: string; readonly priority: number } | null {
+  return part.suffix !== undefined && part.suffix.text.length > 0 ? part.suffix : null;
+}
+
+function nextDropPriority(part: Part): number {
+  const suffix = activeSuffix(part);
+  return suffix !== null ? Math.min(part.priority, suffix.priority) : part.priority;
+}
+
+function renderPart(part: Part): string {
+  const suffix = activeSuffix(part);
+  return suffix !== null ? `${part.text}${suffix.text}` : part.text;
+}
+
 export function fitParts(prefix: string, separator: string, parts: readonly Part[], budget: number): string {
   let kept = parts.filter((p) => p.text.length > 0);
-  const render = (list: readonly Part[]): string => `${prefix}${list.map((p) => p.text).join(separator)}`;
-  while (kept.length > 1 && visibleLen(render(kept)) > budget) {
-    const lowest = kept.reduce((min, p) => (p.priority < min.priority ? p : min));
-    kept = kept.filter((p) => p !== lowest);
+  const render = (list: readonly Part[]): string => `${prefix}${list.map(renderPart).join(separator)}`;
+  while (kept.length > 0 && visibleLen(render(kept)) > budget) {
+    let lowestIdx = 0;
+    let lowest = kept[0];
+    if (lowest === undefined) break;
+    for (let i = 1; i < kept.length; i += 1) {
+      const candidate = kept[i];
+      if (candidate !== undefined && nextDropPriority(candidate) < nextDropPriority(lowest)) {
+        lowestIdx = i;
+        lowest = candidate;
+      }
+    }
+    const suffix = activeSuffix(lowest);
+    if (suffix !== null && (suffix.priority < lowest.priority || kept.length === 1)) {
+      const withoutSuffix: Part = { text: lowest.text, priority: lowest.priority };
+      kept = kept.map((p, i) => (i === lowestIdx ? withoutSuffix : p));
+    } else if (kept.length === 1) {
+      break;
+    } else {
+      kept = kept.filter((_, i) => i !== lowestIdx);
+    }
   }
   if (kept.length === 0) return '';
   const line = render(kept);

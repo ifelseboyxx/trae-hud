@@ -16,6 +16,7 @@ function isolatedMcpEnv(home: string): NodeJS.ProcessEnv {
     HOME: home,
     USERPROFILE: home,
     XDG_CACHE_HOME: path.join(home, 'cache'),
+    AGENT_PROGRESS_DIR: path.join(home, 'agent-progress'),
     XDG_CONFIG_HOME: path.join(home, 'config'),
     TRAE_HOME: path.join(home, 'trae'),
     NODE_NO_WARNINGS: '1',

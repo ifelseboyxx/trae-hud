@@ -20,9 +20,9 @@ const MAX_AGENT_DESC_LEN = 28;
 const MAX_CHIP_NAMES = 3;
 const MAX_CHIP_NAME_LEN = 24;
 
-const RUNNING = `${MINT}◐${RESET}`;
-const DONE = `${BRAND}✓${RESET}`;
-const FAILED = `${DANGER}✗${RESET}`;
+export const RUNNING: string = `${MINT}◐${RESET}`;
+export const DONE: string = `${BRAND}✓${RESET}`;
+export const FAILED: string = `${DANGER}✗${RESET}`;
 const IN_PROGRESS = `${MINT}▸${RESET}`;
 
 function runningToolItem(tool: RunningTool): Packable {

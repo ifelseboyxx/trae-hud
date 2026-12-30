@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-12-30
+
+### Added
+
+- Coding agents that this session dispatched (for example Codex or Gemini runs) now appear live in the footer: agent, task, elapsed time, current action and last activity or outcome, for any tool that writes [Agent Progress v1](https://github.com/ifelseboyxx/trae-hud/blob/main/docs/host-contracts.md#agent-progress-files-v1) files. They take the last footer rows and leave identity and usage in place. Nothing changes when there are none.
+- The plugin's MCP server receives `XDG_STATE_HOME` and `AGENT_PROGRESS_DIR`, so `hud_status` shows the same rows.
+
 ## [v0.1.1] - 2026-12-19
 
 ### Fixed
@@ -22,6 +29,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Shows the account's plan (remaining share and time to its end), credit balance and an estimate of this session's credits (`Credits ~N`). A background refresh asks TRAE CLI's own app server; the HUD never reads a credential and opens no network connection.
 - `wire` writes only `[tui.statusline]` through TRAE CLI's config API, backs up a foreign table and restores it on `unwire`; `status` names a project layer that overrides it.
 
-[Unreleased]: https://github.com/ifelseboyxx/trae-hud/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/ifelseboyxx/trae-hud/compare/v0.2.0...HEAD
+[v0.2.0]: https://github.com/ifelseboyxx/trae-hud/compare/v0.1.1...v0.2.0
 [v0.1.1]: https://github.com/ifelseboyxx/trae-hud/compare/v0.1.0...v0.1.1
 [v0.1.0]: https://github.com/ifelseboyxx/trae-hud/releases/tag/v0.1.0
